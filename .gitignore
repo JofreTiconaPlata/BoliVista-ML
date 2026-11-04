@@ -1,0 +1,44 @@
+# Entornos Python
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Credenciales y variables locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Datasets y modelos grandes
+data/
+datasets/
+artifacts/
+checkpoints/
+models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+
+# Archivos locales
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
