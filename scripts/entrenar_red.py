@@ -117,7 +117,7 @@ def crear_particiones(raiz, semilla, maximo, fraccion=1.0):
     return clases, particiones
 
 
-def evaluar(modelo, cargador, criterio, clases):
+def evaluar(modelo, cargador, criterio, clases, dispositivo):
     modelo.eval()
     total_perdida = 0.0
     correctos = 0
@@ -129,6 +129,8 @@ def evaluar(modelo, cargador, criterio, clases):
 
     with torch.inference_mode():
         for imagenes, etiquetas in cargador:
+            imagenes = imagenes.to(dispositivo)
+            etiquetas = etiquetas.to(dispositivo)
             salidas = modelo(imagenes)
             perdida = criterio(salidas, etiquetas)
             predicciones = salidas.argmax(dim=1)
@@ -191,7 +193,21 @@ def entrenar(args):
         for nombre, muestras in particiones.items()
     }
 
-    modelo = RedResiduos(numero_clases=len(clases))
+    if args.device == "auto":
+        nombre_dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
+    else:
+        nombre_dispositivo = args.device
+
+    if nombre_dispositivo == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA solicitado, pero PyTorch no detecta una GPU")
+
+    dispositivo = torch.device(nombre_dispositivo)
+    print(f"Dispositivo de entrenamiento: {dispositivo}", flush=True)
+
+    if dispositivo.type == "cuda":
+        print("GPU:", torch.cuda.get_device_name(0), flush=True)
+
+    modelo = RedResiduos(numero_clases=len(clases)).to(dispositivo)
     criterio = nn.CrossEntropyLoss()
     optimizador = torch.optim.AdamW(
         modelo.parameters(),
@@ -208,6 +224,8 @@ def entrenar(args):
         procesadas = 0
 
         for imagenes, etiquetas in cargadores["train"]:
+            imagenes = imagenes.to(dispositivo)
+            etiquetas = etiquetas.to(dispositivo)
             optimizador.zero_grad(set_to_none=True)
 
             salidas = modelo(imagenes)
@@ -225,6 +243,7 @@ def entrenar(args):
             cargadores["val"],
             criterio,
             clases,
+            dispositivo,
         )
 
         fila = {
@@ -278,10 +297,13 @@ def entrenar(args):
         cargadores["test"],
         criterio,
         clases,
+        dispositivo,
     )
 
     informe = {
         "arquitectura": "RedResiduos",
+        "dispositivo": str(dispositivo),
+        "pytorch": torch.__version__,
         "clases": clases,
         "lado": args.lado,
         "semilla": args.semilla,
@@ -321,6 +343,7 @@ def main():
     parser.add_argument("--lado", type=int, default=128)
     parser.add_argument("--tasa", type=float, default=0.001)
     parser.add_argument("--semilla", type=int, default=42)
+    parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--maximo-por-clase", type=int)
     parser.add_argument("--fraccion", type=float, default=1.0)
 
