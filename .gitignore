@@ -49,3 +49,8 @@ Thumbs.db
 /runs/
 /*.pt
 /*.onnx
+
+# Datos y artefactos de entrenamiento
+/MachineLearning/
+/MachineLearning.zip
+/checkpoints/
