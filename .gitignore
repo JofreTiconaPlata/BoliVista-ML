@@ -42,3 +42,10 @@ models/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Datasets, modelos y entrenamientos
+/data/
+/datasets/
+/runs/
+/*.pt
+/*.onnx
