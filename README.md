@@ -64,10 +64,11 @@ Definido en [`src/kmeans.py`](src/kmeans.py):
 * Redimensiona la imagen a `160 × 160` y la convierte de `BGR` a espacio **CIELAB** (`cv2.COLOR_BGR2LAB`).
 * Toma una muestra reproducible (`max_muestras = 10000`) y ejecuta `KMeans` (`k = 3`, `n_init = 10`, `random_state = 42`) mediante `agrupar_colores()` y `crear_mapa_segmentacion()`.
 
-### 3. Interfaz y predicción
-* [`app/interfaz.py`](app/interfaz.py) carga [`models/cnn/bolivista_cnn.keras`](models/cnn/bolivista_cnn.keras) y acepta imágenes subidas o tomadas desde cámara web (`st.camera_input`).
-* Aplica un **umbral de confianza de `0.75`** (75 %): si la probabilidad máxima es menor, solicita repetir la captura para mayor claridad.
-* El botón **"Escuchar resultado"** invoca [`app/voz.py`](app/voz.py) (`pyttsx3`) para anunciar la denominación en voz alta.
+### 3. Interfaz gráfica interactiva
+[`app/interfaz.py`](app/interfaz.py) ofrece una experiencia visual organizada en **3 pestañas**:
+* **💵 Identificar Billete:** permite subir fotos, abrir el **explorador nativo de archivos** del sistema anfitrión, usar la **cámara web** o probar con ejemplos guardados. Muestra el resultado con barra comparativa entre las 5 denominaciones, sensibilidad ajustable (`0.75` por defecto), historial de sesión y lectura por voz con [`app/voz.py`](app/voz.py) (`pyttsx3`).
+* **🎨 Colores del Billete:** segmenta la imagen con K-Means (`k = 2..6`) y muestra la paleta de colores predominantes.
+* **📈 Rendimiento y Datos:** presenta de forma visual cómo funciona el detector, el conteo del dataset y las métricas/matriz de confusión.
 
 ---
 
@@ -122,10 +123,16 @@ pip install -r requirements.txt
 python main.py
 ```
 
-### 4. Ejecutar la aplicación web (con el modelo incluido)
+### 4. Ejecutar la interfaz gráfica (con el modelo incluido)
+Con el entorno virtual activado:
 ```powershell
 streamlit run app/interfaz.py
 ```
+O directamente sin activar el entorno:
+```powershell
+.\.venv\Scripts\streamlit.exe run app/interfaz.py
+```
+Se abrirá automáticamente en tu navegador en `http://localhost:8501`.
 
 ### 5. Flujo completo de entrenamiento y evaluación (opcional)
 Si deseas inspeccionar anotaciones COCO, regenerar recortes o reentrenar con fotografías propias en `dataset/raw/`:
@@ -157,7 +164,8 @@ BoliVista-ML/
 │   ├── processed/               # Recortes organizados en train / valid / test
 │   └── raw/                     # Carpeta para fotografías propias por denominación
 ├── docs/
-│   └── DOCUMENTACION_PROYECTO_APA7.md  # Documentación técnica universitaria (APA 7)
+│   ├── DOCUMENTACION_PROYECTO_APA7.md   # Documentación universitaria (APA 7)
+│   └── DOCUMENTACION_PROYECTO_APA7.pdf  # Versión PDF lista para entrega
 ├── models/
 │   ├── cnn/bolivista_cnn.keras  # Modelo CNN entrenado incluido para pruebas
 │   └── kmeans/                  # Directorio reservado para modelos K-Means
