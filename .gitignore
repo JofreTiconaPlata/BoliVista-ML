@@ -24,37 +24,29 @@ dist/
 credentials.json
 secrets.json
 
-# Datasets y modelos grandes
+# Datasets
 data/
 datasets/
+dataset/raw/*
+!dataset/raw/.gitkeep
+dataset/roboflow/
+
+# Artefactos y modelos
 artifacts/
-checkpoints/
-models/
 *.pt
 *.pth
 *.ckpt
 *.onnx
 *.h5
-*.keras
+models/**/*.joblib
+
+# Permitir el modelo de inferencia incluido en BoliVista
+!models/
+!models/**/*.keras
+!models/**/.gitkeep
 
 # Archivos locales
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-# Datasets, modelos y entrenamientos
-/data/
-/datasets/
-/runs/
-/*.pt
-/*.onnx
-
-# Datos y artefactos de entrenamiento
-/MachineLearning/
-/MachineLearning.zip
-/checkpoints/
-
-# Allow the bundled BoliVista inference model.
-!BoliVista/models/
-!BoliVista/models/**/*.keras
