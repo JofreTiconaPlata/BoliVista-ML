@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+dataset/raw/*
+!dataset/raw/.gitkeep
+dataset/roboflow/
+models/**/*.joblib

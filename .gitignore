@@ -54,3 +54,7 @@ Thumbs.db
 /MachineLearning/
 /MachineLearning.zip
 /checkpoints/
+
+# Allow the bundled BoliVista inference model.
+!BoliVista/models/
+!BoliVista/models/**/*.keras
