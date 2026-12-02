@@ -1,4 +1,4 @@
-# Reconocimiento y Clasificación de Denominaciones de Billetes Bolivianos Mediante Visión por Computadora: Proyecto BoliVista-ML
+# Proyecto BoliVista-ML: Clasificación de Billetes Bolivianos
 
 **Autores:**  
 Jose Aima Lupa  

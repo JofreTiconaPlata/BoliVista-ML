@@ -184,7 +184,7 @@ BoliVista-ML/
 
 Para consultar la documentación técnica completa a nivel universitario (marco teórico, ingeniería, arquitectura detallada, análisis de resultados, limitaciones y referencias en formato **APA 7.ª edición**), revisa:
 
-👉 **[Documentación completa del proyecto (APA 7)](docs/DOCUMENTACION_PROYECTO_APA7.md)**
+👉 **[Documentación completa del proyecto — APA 7 (Markdown)](docs/DOCUMENTACION_PROYECTO_APA7.md)** | **[Descargar PDF (APA 7)](docs/DOCUMENTACION_PROYECTO_APA7.pdf)**
 
 ---
 
