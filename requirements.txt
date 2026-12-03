@@ -7,3 +7,5 @@ opencv-python
 Pillow
 streamlit
 pyttsx3
+streamlit-webrtc
+av
