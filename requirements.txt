@@ -9,3 +9,4 @@ streamlit
 pyttsx3
 streamlit-webrtc
 av
+plotly
