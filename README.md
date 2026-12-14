@@ -98,19 +98,21 @@ Evaluación ejecutada con [`src/evaluacion.py`](src/evaluacion.py) sobre el conj
 
 ---
 
-## 🚀 Instalación y uso (Windows / PowerShell)
+## 🚀 Instalación y uso (Windows / Linux / VS Code)
 
 ### Requisitos previos
 * **Python 3.13**
 * **Git**
 
 ### 1. Clonar el repositorio
-```powershell
+```bash
 git clone https://github.com/JofreTiconaPlata/BoliVista-ML.git
 cd BoliVista-ML
 ```
 
 ### 2. Crear entorno virtual e instalar dependencias
+
+**En Windows (PowerShell):**
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -118,21 +120,39 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Verificar configuración inicial
-```powershell
-python main.py
+**En Linux / macOS:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-### 4. Ejecutar la interfaz gráfica (con el modelo incluido)
-Con el entorno virtual activado:
-```powershell
+### 3. Ejecutar la aplicación en un solo comando
+Una vez instaladas las dependencias, puedes iniciar la aplicación directamente desde la terminal o desde **VS Code** (botón **Run Python File ▶** sobre `run.py`), sin necesidad de activar manualmente el entorno virtual:
+
+```bash
+# Windows
+python run.py
+
+# Linux / macOS
+python3 run.py
+```
+
+`run.py` detecta automáticamente `.venv`, verifica el modelo y las dependencias, y abre la interfaz en `http://localhost:8501`.  
+Para validar únicamente la configuración sin abrir el navegador:
+```bash
+python run.py --check
+```
+
+### 4. Comandos alternativos (opcional)
+```bash
+# Verificación rápida de configuración
+python main.py
+
+# Ejecutar Streamlit directamente (con el entorno virtual activado)
 streamlit run app/interfaz.py
 ```
-O directamente sin activar el entorno:
-```powershell
-.\.venv\Scripts\streamlit.exe run app/interfaz.py
-```
-Se abrirá automáticamente en tu navegador en `http://localhost:8501`.
 
 ### 5. Flujo completo de entrenamiento y evaluación (opcional)
 Si deseas inspeccionar anotaciones COCO, regenerar recortes o reentrenar con fotografías propias en `dataset/raw/`:
@@ -182,6 +202,7 @@ BoliVista-ML/
 │   ├── preparar_recortes.py     # Extracción de bounding boxes COCO
 │   └── preprocesamiento.py      # Carga de particiones train / valid / test
 ├── main.py                      # Verificación rápida de configuración
+├── run.py                       # Lanzador multiplataforma (Windows / Linux)
 ├── requirements.txt             # Dependencias del proyecto
 └── README.md
 ```
