@@ -730,7 +730,7 @@ def main():
     st.markdown(generar_html_header(modelo_disponible), unsafe_allow_html=True)
 
     if not modelo_disponible:
-        st.error("No se encontró `models/cnn/bolivista_cnn.keras`. Ejecuta `python src/entrenamiento.py` para generarlo.")
+        st.error("No se encontró `models/cnn/bolivista_cnn.keras`. Ejecuta `python -m src.entrenamiento` para generarlo.")
         st.stop()
 
     modelo = cargar_modelo(str(archivo_modelo))
@@ -940,9 +940,9 @@ def main():
         cm_path = REPORT_DIR / "matriz_confusion.png"
 
         if not csv_path.exists():
-            st.warning("No se encontró `reports/metricas_clasificacion.csv`. Ejecuta `python src/evaluacion.py`.")
+            st.warning("No se encontró `reports/metricas_clasificacion.csv`. Ejecuta `python -m src.evaluacion`.")
         else:
-            df_metricas = pd.read_csv(csv_path, index_col=0)
+            df_metricas = pd.read_csv(csv_path, index_col=0, encoding="utf-8")
             exactitud = float(df_metricas.loc["accuracy", "f1-score"]) * 100.0 if "accuracy" in df_metricas.index else 0.0
             macro_f1 = float(df_metricas.loc["macro avg", "f1-score"]) * 100.0 if "macro avg" in df_metricas.index else 0.0
             soporte_test = int(df_metricas.loc["macro avg", "support"]) if "macro avg" in df_metricas.index else 0

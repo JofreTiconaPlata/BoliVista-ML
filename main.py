@@ -13,9 +13,10 @@ def main():
         print(f"Modelo no encontrado en: {modelo_path}")
 
     print("\nComandos disponibles:")
-    print("  Interfaz web : streamlit run app/interfaz.py")
-    print("  Entrenamiento: python src/entrenamiento.py")
-    print("  Evaluación   : python src/evaluacion.py")
+    print("  Lanzador     : python run.py")
+    print("  Interfaz web : python -m streamlit run app/interfaz.py")
+    print("  Entrenamiento: python -m src.entrenamiento")
+    print("  Evaluación   : python -m src.evaluacion")
 
 
 if __name__ == "__main__":
